@@ -95,3 +95,38 @@ pip install -r requirements.txt
 **Radhika Gupta**  
 M.Tech – Information Technology  
 ABV-IIITM Gwalior
+## Experimental Results
+
+### 1. Multimodal Feature Importance
+
+The visualization highlights image regions and individual words
+that influence CLIP's image-text similarity prediction.
+
+![Multimodal Feature Importance](results/explanation.png)
+
+- Green indicates positive feature contributions.
+- Red indicates negative feature contributions.
+- Feature importance is estimated using 250 multimodal perturbations.
+
+### 2. Faithfulness Evaluation
+
+The most influential image regions were masked to evaluate
+their contribution to CLIP's similarity prediction.
+
+![Faithfulness Evaluation](results/masking.png)
+
+The original and masked image similarity scores illustrate
+the effect of removing influential visual features.
+
+### Experimental Setup
+
+| Parameter | Value |
+|-----------|-------|
+| Model | CLIP ViT-B/32 |
+| Dataset | Flickr8k |
+| Image Resolution | 224 × 224 |
+| Perturbations | 250 |
+| Segmentation | SLIC |
+| Surrogate Model | Linear Regression |
+| Masking Strategy | Top 20% of regions by absolute importance |
+| Evaluation Scope | Single image-caption pair |
